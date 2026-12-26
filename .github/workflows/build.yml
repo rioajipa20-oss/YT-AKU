@@ -284,4 +284,14 @@ jobs:
             }
             protected void onNewIntent(Intent i) { super.onNewIntent(i); open(i); }
             public void onPictureInPictureModeChanged(boolean on, android.content.res.Configuration c) { bar.setVisibility(on ? View.GONE : View.VISIBLE); top.setVisibility(on ? View.GONE : View.VISIBLE); }
-            public voi
+            public void onBackPressed() {
+              if (full != null) js("document.exitFullscreen()");
+              else if (web.canGoBack()) web.goBack();
+              else moveTaskToBack(true);
+            }
+            protected void onDestroy() { timer2.removeCallbacksAndMessages(null); unregisterReceiver(control); stopService(new Intent(this, PlayService.class)); web.destroy(); super.onDestroy(); }
+          }
+          EOF
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: YT-AKU, path: app/build/outputs/apk/debug/app-debug.apk }
